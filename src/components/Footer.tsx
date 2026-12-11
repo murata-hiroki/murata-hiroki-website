@@ -26,7 +26,7 @@ export default function Footer() {
             <a href="tel:+817022085416">070-2208-5416</a>
           </div>
           <div className="row">
-            <a href="#">プライバシーポリシー</a>
+            <a href="/privacy">プライバシーポリシー</a>
             <a href="#">特定商取引法に基づく表記</a>
           </div>
         </div>
