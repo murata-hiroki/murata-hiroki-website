@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
+import { d1DatabaseId, d1ErrorLabel, d1Query } from '@/lib/d1';
 
 // Basic 認証は middleware.ts で担保済み（matcher: /api/admin/*）。
 // 返信せず「対応済み(closed)」にするための更新。
@@ -26,21 +26,19 @@ export async function PATCH(
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  let supabase;
+  let databaseId: string;
   try {
-    supabase = getSupabaseAdmin();
+    databaseId = d1DatabaseId('main');
   } catch {
-    console.error('[admin/voices/:id] Supabase env vars are missing');
+    console.error('[admin/voices/:id] D1 env vars are missing');
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
-  const { error } = await supabase
-    .from('voices')
-    .update({ status })
-    .eq('id', id);
-
-  if (error) {
-    console.error('[admin/voices/:id] update failed:', error.message);
+  // Supabase の .update().eq() と同じく、該当行が無くてもエラーにはしない（ok を返す）。
+  try {
+    await d1Query(databaseId, 'UPDATE site_voices SET status = ? WHERE id = ?', [status, id]);
+  } catch (e) {
+    console.error('[admin/voices/:id] update failed:', d1ErrorLabel(e));
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 

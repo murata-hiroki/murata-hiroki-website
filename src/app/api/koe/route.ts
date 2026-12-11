@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { d1DatabaseId, d1ErrorLabel, d1Query } from '@/lib/d1';
 
 /** フォームで選べるカテゴリの許可リスト（page.tsx と一致させること） */
 const ALLOWED_CATEGORIES = [
@@ -14,6 +14,12 @@ const ALLOWED_CATEGORIES = [
 
 const MESSAGE_MAX = 2000;
 const SHORT_MAX = 100;
+
+const INSERT_SQL =
+  'INSERT INTO site_voices (id, created_at, line_user_id, display_name, categories, area, message, ' +
+  'wants_reply, contact_name, contact, source) ' +
+  "VALUES (?, ?, NULLIF(?, ''), NULLIF(?, ''), ?, NULLIF(?, ''), NULLIF(?, ''), CAST(? AS INTEGER), " +
+  "NULLIF(?, ''), NULLIF(?, ''), ?)";
 
 type Payload = {
   idToken?: unknown;
@@ -91,31 +97,32 @@ export async function POST(request: Request) {
 
   // TODO: 同一 userId からの連投を軽く弾く簡易レート制限（必要になれば追加）
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
-    console.error('[koe] Supabase env vars are missing');
+  let databaseId: string;
+  try {
+    databaseId = d1DatabaseId('main');
+  } catch {
+    console.error('[koe] D1 env vars are missing');
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false },
-  });
-
-  const { error } = await supabase.from('voices').insert({
-    line_user_id: lineUserId,
-    display_name: displayName || null,
-    categories,
-    area: area || null,
-    message: message || null,
-    wants_reply: wantsReply,
-    contact_name: contactName || null,
-    contact: contact || null,
-    source: 'liff-koe',
-  });
-
-  if (error) {
-    console.error('[koe] insert failed:', error.message);
+  // 保存先: D1 koe-live の site_voices（d1/migrations/0001_site_voices.sql）。
+  // 空文字は NULLIF で NULL にする（D1 の HTTP API はパラメータを文字列で渡すため）。
+  try {
+    await d1Query(databaseId, INSERT_SQL, [
+      crypto.randomUUID(),
+      new Date().toISOString(),
+      lineUserId ?? '',
+      displayName,
+      JSON.stringify(categories),
+      area,
+      message,
+      wantsReply ? '1' : '0',
+      contactName,
+      contact,
+      'liff-koe',
+    ]);
+  } catch (e) {
+    console.error('[koe] insert failed:', d1ErrorLabel(e));
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 

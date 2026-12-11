@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
+import { d1DatabaseId, d1ErrorLabel, d1Query } from '@/lib/d1';
 import { composeReply } from '@/lib/composeReply';
 
 // Basic 認証は middleware.ts で担保済み（matcher: /api/reply）。
@@ -29,27 +29,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
-  let supabase;
+  let databaseId: string;
   try {
-    supabase = getSupabaseAdmin();
+    databaseId = d1DatabaseId('main');
   } catch {
-    console.error('[reply] Supabase env vars are missing');
+    console.error('[reply] D1 env vars are missing');
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
   // 任意の userId 宛に送れる作りにしない。必ず voices 行の id から line_user_id を引く。
   // message も取得し、返信文面に「何への返事か」を引用して同梱する。
-  const { data: row, error: selErr } = await supabase
-    .from('voices')
-    .select('id, line_user_id, message')
-    .eq('id', id)
-    .single();
-
-  if (selErr || !row) {
+  // Supabase の .single() と同じく、取得エラー・0件はどちらも 404。
+  type ReplyTarget = { id: string; line_user_id: string | null; message: string | null };
+  let voice: ReplyTarget | undefined;
+  try {
+    const { rows } = await d1Query<ReplyTarget>(
+      databaseId,
+      'SELECT id, line_user_id, message FROM site_voices WHERE id = ? LIMIT 2',
+      [id],
+    );
+    voice = rows.length === 1 ? rows[0] : undefined;
+  } catch (e) {
+    console.error('[reply] select failed:', d1ErrorLabel(e));
+  }
+  if (!voice) {
     return NextResponse.json({ ok: false }, { status: 404 });
   }
 
-  const voice = row as { line_user_id: string | null; message: string | null };
   const to = voice.line_user_id;
   if (!to) {
     // 匿名の声は返信不可
@@ -88,18 +94,15 @@ export async function POST(request: Request) {
   }
 
   // 送信成功 → 返信済みに更新。
-  const { error: updErr } = await supabase
-    .from('voices')
-    .update({
-      status: 'replied',
-      replied_at: new Date().toISOString(),
-      reply_text: text,
-    })
-    .eq('id', id);
-
-  if (updErr) {
+  try {
+    await d1Query(
+      databaseId,
+      "UPDATE site_voices SET status = 'replied', replied_at = ?, reply_text = ? WHERE id = ?",
+      [new Date().toISOString(), text, id],
+    );
+  } catch (e) {
     // 送信は成功している。更新失敗はログに残しつつ ok を返す（二重送信を避けるため）。
-    console.error('[reply] sent but status update failed:', updErr.message);
+    console.error('[reply] sent but status update failed:', d1ErrorLabel(e));
   }
 
   return NextResponse.json({ ok: true });

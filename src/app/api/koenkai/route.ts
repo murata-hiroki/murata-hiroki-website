@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { d1DatabaseId, d1ErrorLabel, d1Query } from '@/lib/d1';
 
 /** フォームで選べる年代の許可リスト（page.tsx と一致させること） */
 const ALLOWED_AGE_GROUPS = [
@@ -20,6 +20,12 @@ const PHONE_MAX = 20;
 const POSTAL_MAX = 8;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const INSERT_SQL =
+  'INSERT INTO supporters (id, created_at, name, name_kana, postal_code, address, email, phone, ' +
+  'age_group, occupation, message, agreed, source) ' +
+  "VALUES (?, ?, ?, NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''), " +
+  "NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''), CAST(? AS INTEGER), ?)";
 
 type Payload = {
   name?: unknown;
@@ -81,33 +87,34 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
-    console.error('[koenkai] Supabase env vars are missing');
+  let databaseId: string;
+  try {
+    // 名簿は声のデータとは別の D1（CF_D1_SUPPORTERS_DATABASE_ID）に入れる。
+    databaseId = d1DatabaseId('supporters');
+  } catch {
+    console.error('[koenkai] D1 env vars are missing');
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false },
-  });
-
-  const { error } = await supabase.from('supporters').insert({
-    name,
-    name_kana: nameKana || null,
-    postal_code: postalCode || null,
-    address: address || null,
-    email: email || null,
-    phone: phone || null,
-    age_group: ageGroup || null,
-    occupation: occupation || null,
-    message: message || null,
-    agreed,
-    source: 'web-koenkai',
-  });
-
-  if (error) {
-    console.error('[koenkai] insert failed:', error.message);
+  // 保存先: 名簿用 D1 の supporters（d1/migrations/0002_supporters.sql）。
+  try {
+    await d1Query(databaseId, INSERT_SQL, [
+      crypto.randomUUID(),
+      new Date().toISOString(),
+      name,
+      nameKana,
+      postalCode,
+      address,
+      email,
+      phone,
+      ageGroup,
+      occupation,
+      message,
+      agreed ? '1' : '0',
+      'web-koenkai',
+    ]);
+  } catch (e) {
+    console.error('[koenkai] insert failed:', d1ErrorLabel(e));
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 
