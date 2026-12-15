@@ -712,40 +712,123 @@ nav.top {
   font-size: 13.5px; color: var(--ink-mute); line-height: 1.75;
 }
 
-/* COUNCIL（議会報告） */
+/* COUNCIL（議会報告）: 最新回は特集カード、それ以前はタイムライン */
 .council { padding: 70px 0; }
-.council .activity-head p { max-width: 720px; line-height: 1.9; }
-.council-list {
-  display: grid; grid-template-columns: 2fr 1fr;
-  gap: 20px; max-width: 1200px;
-  margin: 0 auto; padding: 0 40px;
-  align-items: start;
-}
-.council-card, .council-side {
-  background: var(--bg-alt); border-radius: 8px;
-  padding: 24px 26px;
-}
-.council-side { display: flex; flex-direction: column; gap: 10px; }
-.council-side .btn-outline-green { align-self: flex-start; margin-top: 8px; text-decoration: none; }
-.council-title {
+.council-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.council-h2 {
   font-family: var(--jp-display); font-weight: 900;
-  font-size: clamp(20px, 2.2vw, 26px); line-height: 1.5;
-  margin: 4px 0 16px;
+  font-size: clamp(32px, 3.6vw, 46px); margin: 0 0 10px; letter-spacing: 0.01em;
+}
+.council-lead {
+  color: var(--ink-soft); font-size: 15px; line-height: 1.9; max-width: 760px; margin: 0 0 32px;
   word-break: auto-phrase; line-break: strict; text-wrap: pretty;
 }
-.council-label {
-  font-size: 12px; font-weight: 700; color: var(--green-deep);
-  letter-spacing: 0.04em;
+.council-title { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+.council-icn {
+  width: 34px; height: 34px; fill: none; stroke: currentColor;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
 }
-.council-items {
-  margin: 6px 0 0; padding-left: 1.2em;
-  font-size: 15px; line-height: 1.9;
+.council-answer { font-size: 13px; color: var(--ink-mute); line-height: 1.8; margin: 0; }
+
+/* 特集カード */
+.council-feature {
+  border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 20px 40px -30px rgba(20,60,30,.35);
 }
-.council-note {
-  margin-top: 14px; font-size: 13px; color: var(--ink-mute); line-height: 1.8;
+.council-feature-top {
+  background: linear-gradient(120deg, #00A040 0%, #038038 60%, #026A2E 100%);
+  color: #fff; padding: 34px 40px 36px;
 }
+.council-feature-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.council-feature-meta .pill { background: rgba(255,255,255,.18); padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+.council-feature-meta .date { font-family: var(--mono); }
+.council-feature-top .council-title {
+  font-family: var(--jp-display); font-weight: 900;
+  font-size: clamp(24px, 3.4vw, 40px); line-height: 1.45; margin: 14px 0 0;
+}
+.council-cols { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.council-col {
+  padding: 28px 30px 30px; border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.council-col:last-child { border-right: 0; }
+.council-col .num { font: 700 13px var(--font-en), sans-serif; color: var(--green); letter-spacing: .08em; }
+.council-col .icon { color: var(--green); }
+.council-col .txt {
+  font-weight: 700; font-size: 17px; line-height: 1.7;
+  word-break: auto-phrase; line-break: strict;
+}
+.council-col .tag {
+  margin-top: auto; align-self: flex-start; font-size: 11.5px;
+  background: var(--green-soft); color: var(--green-deep); padding: 3px 10px; border-radius: 4px;
+}
+.council-feature-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 18px 30px; background: var(--bg-alt); flex-wrap: wrap;
+}
+.council-feature-foot .btn-outline-green { text-decoration: none; }
+
+/* タイムライン（2回目以降の定例会） */
+.council-timeline { position: relative; margin-top: 40px; padding-left: 150px; }
+.council-timeline::before {
+  content: ""; position: absolute; left: 118px; top: 52px; bottom: 8px; width: 2px; background: var(--line);
+}
+.council-timeline-head { margin: 0 0 18px -150px; font-weight: 700; font-size: 15px; color: var(--green-deep); }
+.council-entry { position: relative; margin-bottom: 22px; }
+.council-when { position: absolute; left: -150px; width: 100px; text-align: right; top: 2px; }
+.council-when .y { display: block; font: 700 22px var(--font-en), sans-serif; color: var(--ink); }
+.council-when .s { font-size: 12px; color: var(--ink-mute); }
+.council-dot {
+  position: absolute; left: -38px; top: 8px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 5px var(--green-soft);
+}
+.council-entry-body { background: var(--bg-alt); border-radius: 10px; padding: 22px 26px; }
+.council-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+.council-chips .chip { padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+.council-chips .chip.done { background: var(--green); color: #fff; }
+.council-chips .chip.wait { background: #fff; color: var(--ink-soft); border: 1px solid var(--line); }
+.council-entry-body .council-title {
+  font-family: var(--jp-display); font-weight: 900;
+  font-size: clamp(20px, 2.2vw, 26px); line-height: 1.5; margin: 10px 0 14px;
+}
+.council-items { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.council-items li {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+  font-size: 15px; line-height: 1.7; word-break: auto-phrase; line-break: strict;
+}
+.council-items .n {
+  width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--green);
+  border: 1px solid var(--green); display: inline-flex; align-items: center; justify-content: center;
+  font: 700 12px var(--font-en), sans-serif; margin-top: 2px;
+}
+.council-items small { display: block; color: var(--ink-mute); font-size: 12px; }
+
+/* 所属委員会 */
+.council-committee { margin-top: 24px; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+.council-committee b { color: var(--green-deep); margin-right: 12px; }
+.council-committee .nw { display: inline-block; white-space: nowrap; }
+.council-committee .when { color: var(--ink-mute); font-size: 12px; }
+
 @media (max-width: 900px) {
-  .council-list { grid-template-columns: 1fr; padding-left: 20px; padding-right: 20px; }
+  .council-inner { padding: 0 20px; }
+  .council-feature-top { padding: 26px 22px 28px; }
+  .council-cols { grid-template-columns: 1fr; }
+  .council-col {
+    border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 22px;
+    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  }
+  .council-col .txt { flex: 1 1 60%; font-size: 15.5px; }
+  .council-col .num { display: none; }
+  .council-col .tag { margin-top: 0; margin-left: 48px; }
+  .council-feature-foot { padding: 16px 22px; }
+  .council-timeline { padding-left: 28px; }
+  .council-timeline::before { left: 7px; top: 44px; }
+  .council-timeline-head { margin-left: -28px; }
+  .council-dot { left: -28px; }
+  .council-when { position: static; width: auto; text-align: left; margin-bottom: 8px; }
+  .council-when .y { display: inline; font-size: 18px; margin-right: 8px; }
+  .council-entry-body { padding: 18px; }
+  .council-committee b { display: block; }
 }
 
 /* SUPPORT */
