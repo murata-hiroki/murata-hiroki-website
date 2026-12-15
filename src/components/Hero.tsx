@@ -1,3 +1,5 @@
+import Age from "@/components/Age";
+
 export default function Hero() {
   return (
     <section className="hero" id="home">
@@ -25,14 +27,14 @@ export default function Hero() {
 
       <div className="hero-inner">
         <div className="hero-copy">
-          <span className="role-pill">大阪維新の会 松原市政対策委員</span>
+          <span className="role-pill">松原市議会議員</span>
           <h1>
             若い力で、聞く、動く、
             <br />
             <em>変えていく</em>。
           </h1>
           <p className="hero-lead">
-            東京から松原に戻ってきた25歳のSEが、子育て・若者・行政を、地域とともに変えていきます。
+            松原で生まれ育ち、東京で建設の現場とITの仕事を経て、地元に戻ってきた<Age />歳。2026年9月から松原市議会議員として、皆さんから聞いた声を議会で取り上げています。
           </p>
           <div className="hero-signature">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,15 +44,15 @@ export default function Hero() {
             <div className="label">むらた ひろき</div>
             <div className="who-row">
               <div className="who-name">村田 ひろき</div>
-              <div className="age-badge">25歳</div>
+              <div className="age-badge"><Age />歳</div>
             </div>
-            <div className="who-sub">大阪維新の会</div>
+            <div className="who-sub">松原市議会議員／大阪維新の会</div>
           </div>
         </div>
 
         <div className="hero-visual">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="portrait" src="/assets/portrait.png" alt="村田 ひろき - 大阪維新の会 松原市政対策委員" />
+          <img className="portrait" src="/assets/portrait.png" alt="村田 ひろき - 松原市議会議員" />
         </div>
       </div>
     </section>

@@ -404,7 +404,8 @@ nav.top {
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: 1.2fr 1fr;
   gap: 10px;
-  aspect-ratio: 5/4;
+  align-self: stretch; /* 本文の高さに合わせ、下に空白を残さない */
+  min-height: 480px;
 }
 .about-visual .img {
   border-radius: 4px; position: relative; overflow: hidden;
@@ -711,10 +712,46 @@ nav.top {
   font-size: 13.5px; color: var(--ink-mute); line-height: 1.75;
 }
 
+/* COUNCIL（議会報告） */
+.council { padding: 70px 0; }
+.council .activity-head p { max-width: 720px; line-height: 1.9; }
+.council-list {
+  display: grid; grid-template-columns: 2fr 1fr;
+  gap: 20px; max-width: 1200px;
+  margin: 0 auto; padding: 0 40px;
+  align-items: start;
+}
+.council-card, .council-side {
+  background: var(--bg-alt); border-radius: 8px;
+  padding: 24px 26px;
+}
+.council-side { display: flex; flex-direction: column; gap: 10px; }
+.council-side .btn-outline-green { align-self: flex-start; margin-top: 8px; text-decoration: none; }
+.council-title {
+  font-family: var(--jp-display); font-weight: 900;
+  font-size: clamp(20px, 2.2vw, 26px); line-height: 1.5;
+  margin: 4px 0 16px;
+  word-break: auto-phrase; line-break: strict; text-wrap: pretty;
+}
+.council-label {
+  font-size: 12px; font-weight: 700; color: var(--green-deep);
+  letter-spacing: 0.04em;
+}
+.council-items {
+  margin: 6px 0 0; padding-left: 1.2em;
+  font-size: 15px; line-height: 1.9;
+}
+.council-note {
+  margin-top: 14px; font-size: 13px; color: var(--ink-mute); line-height: 1.8;
+}
+@media (max-width: 900px) {
+  .council-list { grid-template-columns: 1fr; padding-left: 20px; padding-right: 20px; }
+}
+
 /* SUPPORT */
 .support { background: var(--bg-alt); padding: 50px 0; }
 .support-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  display: grid; grid-template-columns: 1fr 1fr;
   gap: 20px; max-width: 1200px;
   margin: 0 auto; padding: 0 40px;
   align-items: center;
@@ -1018,9 +1055,10 @@ footer { background: white; padding: 40px 0 28px; border-top: 1px solid var(--li
   .notice-pill { font-size: 11.5px; padding: 8px 18px 8px 10px; gap: 10px; }
   .profile-card { right: 12px; bottom: 12px; width: 240px; }
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-visual { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto auto; aspect-ratio: auto; }
-  .about-visual .img { aspect-ratio: 4/3; }
-  .about-visual .img.big { grid-column: 1 / 3; grid-row: 1; aspect-ratio: 16/9; }
+  .about-visual { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; min-height: 0; gap: 6px; }
+  .about-visual .img { aspect-ratio: 1/1; }
+  .about-visual .img::after { left: 4px; bottom: 4px; font-size: 8px; padding: 2px 4px; }
+  .about-visual .img.big { grid-column: 1 / 4; grid-row: 1; aspect-ratio: 16/9; }
   .promise-grid { grid-template-columns: 1fr; }
   .cycle-flow { grid-template-columns: 1fr; gap: 28px; }
   .cycle-step:not(:last-child)::after {

@@ -1,10 +1,10 @@
 export default function Notice() {
   return (
     <div className="notice-pill-wrap">
-      <a href="#activity" className="notice-pill">
-        <span className="tag">お知らせ</span>
-        <span className="date">2026.05.20</span>
-        <span className="title">地域活動レポートを更新しました</span>
+      <a href="#council" className="notice-pill">
+        <span className="tag">議会報告</span>
+        <span className="date">2026.10.02</span>
+        <span className="title">9月定例会で一般質問をしました「地域全体で子どもを育てるまちへ」</span>
         <span className="arrow">→</span>
       </a>
     </div>

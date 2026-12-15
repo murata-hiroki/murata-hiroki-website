@@ -14,13 +14,12 @@ const pillars: Pillar[] = [
     title: "子育て世帯への直接支援",
     lead: "「いま」の困りごとに、行政が直接応える。",
     issue:
-      "保育料や日々の出費など、子育て世帯の負担は重いままです。近隣市では先進的な支援が始まっていますが、松原ではこれからの部分も少なくありません。",
+      "保育料や日々の出費など、子育て世帯の負担は重いままです。松原市は2026年4月から、第2子の保育料を所得や上の子の年齢に関係なく半額にしました。一方、堺市・羽曳野市・大阪市などでは第2子が無料です。残る違いは「半額」か「無料」かです。",
     proposal:
       "支援を「制度として用意する」だけでなく、困っている家庭に直接届く形にしていきます。",
     actions: [
-      "第2子の保育料の負担軽減を目指す（段階的に、まず第2子から）",
-      "0歳児おむつ定期便の実現を目指す（届ける過程を、見守り・相談の入口に）",
-      "子育ての相談を、オンラインでも届くわかりやすい窓口へ",
+      "第2子の保育料の無料化を目指す（2026年4月の半額化を前進と受け止め、その先へ）",
+      "0歳児おむつ定期便の実現を目指す（定期的に会う機会が少ない生後5〜11か月の、見守り・相談の入口に）",
     ],
     icon: (
       <svg className="icn" width="32" height="32" viewBox="0 0 48 48">
@@ -40,7 +39,7 @@ const pillars: Pillar[] = [
     proposal:
       "家庭・学校だけでなく、地域に「もうひとつの居場所」をつくり、「ここで子育てしたい」と選ばれるまちにしていきます。",
     actions: [
-      "町会・自治会・学校が連携した、子どもの居場所づくり",
+      "町会と子どもがつながる居場所づくりを広げる（市が始めた「ユースタウンまつばら」を、モデル町会からほかの地域へ）",
       "AI時代に対応した教育で、南河内で1番の学力を目指す",
     ],
     icon: (
@@ -59,8 +58,7 @@ const pillars: Pillar[] = [
     proposal:
       "SE（システムエンジニア）の経験を活かし、仕組みそのものを軽くして、支援を続けられる市政にしていきます。",
     actions: [
-      "議員報酬の適正化に取り組む",
-      "AI・デジタルの活用で、市役所業務の効率化を進める",
+      "AI・デジタルの活用で、市役所業務の効率化を後押しする（市が進めるAI-OCR・RPA・生成AIの成果と安全対策を確かめる）",
       "職員の負担を軽くし、市民に向き合える行政に",
     ],
     icon: (
@@ -84,7 +82,7 @@ export default function Promises() {
     <section className="promises" id="promises">
       <div className="promises-head">
         <span className="sec-kicker">政策</span>
-        <h2 className="promises-title">3つの約束</h2>
+        <h2 className="promises-title">政策の3本柱</h2>
         <p className="promises-sub">
           ビジョンは「南河内で1番、教育水準が高く、子育てしやすいまち」。3本柱を貫く軸は、ひとつです。
         </p>
@@ -145,7 +143,7 @@ export default function Promises() {
         <p className="promise-cta-lead">あなたの声を、政策に。</p>
         <div className="promise-cta-btns">
           <a className="btn-green-cta" href="/koe">声を届ける</a>
-          <a className="btn-outline-green" href="#support">活動をサポートする</a>
+          <a className="btn-outline-green" href="#council">議会報告を見る</a>
         </div>
       </div>
     </section>

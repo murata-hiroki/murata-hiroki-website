@@ -6,9 +6,9 @@ import Link from "next/link";
 const links = [
   { href: "#home", label: "ホーム" },
   { href: "#about", label: "プロフィール" },
+  { href: "#council", label: "議会報告" },
   { href: "#promises", label: "政策" },
-  { href: "#activity", label: "活動報告" },
-  { href: "#support", label: "サポート" },
+  { href: "#support", label: "後援会" },
   { href: "/koe", label: "お問い合わせ" },
 ];
 
@@ -21,7 +21,7 @@ export default function Header() {
       <div className="nav-inner">
         <a href="#home" className="brand" onClick={close}>
           <span className="name">村田 ひろき</span>
-          <span className="role">大阪維新の会 松原市政対策委員</span>
+          <span className="role">松原市議会議員</span>
         </a>
         <ul className="nav-links">
           {links.map((l) => (
@@ -32,8 +32,8 @@ export default function Header() {
             </li>
           ))}
         </ul>
-        <Link href="/koenkai" className="btn-pill">
-          賛同会員になる <span className="arrow-circle">→</span>
+        <Link href="/koe" className="btn-pill">
+          声を届ける <span className="arrow-circle">→</span>
         </Link>
         <button
           className="hamburger"

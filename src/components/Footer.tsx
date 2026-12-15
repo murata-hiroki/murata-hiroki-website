@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <div className="name">村田 ひろき</div>
-          <div className="role">大阪維新の会 松原市政対策委員</div>
+          <div className="role">松原市議会議員</div>
           <div className="sig">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/signature.png" alt="Hiroki Murata" />
@@ -14,9 +14,9 @@ export default function Footer() {
           <div className="row">
             <a href="#home">ホーム</a>
             <a href="#about">プロフィール</a>
+            <a href="#council">議会報告</a>
             <a href="#promises">政策</a>
-            <a href="#activity">活動報告</a>
-            <a href="#support">サポート</a>
+            <a href="#support">後援会</a>
             <a href="/koenkai">賛同会員（無料）</a>
           </div>
           <div className="footer-contact">
@@ -27,7 +27,6 @@ export default function Footer() {
           </div>
           <div className="row">
             <a href="/privacy">プライバシーポリシー</a>
-            <a href="#">特定商取引法に基づく表記</a>
           </div>
         </div>
         <div className="footer-socials">

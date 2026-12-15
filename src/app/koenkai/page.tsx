@@ -342,11 +342,11 @@ export default function KoenkaiPage() {
           />
         </section>
 
-        {/* 応援メッセージ（任意） */}
+        {/* メッセージ（任意） */}
         <section className="koe-card">
           <div className="koe-label-row">
             <label className="koe-label" htmlFor="kk-message">
-              応援メッセージ
+              メッセージ
             </label>
             <span className="koe-opt">任意</span>
           </div>
@@ -357,7 +357,7 @@ export default function KoenkaiPage() {
             onChange={(e) => setMessage(e.target.value)}
             rows={4}
             maxLength={2000}
-            placeholder="村田ひろきへの応援や、まちへの想いをお聞かせください"
+            placeholder="まちへの想いや、議会で取り上げてほしいことなど、自由にお書きください"
           />
         </section>
 
