@@ -1,3 +1,5 @@
+import { ArrowRight, House, MonitorCheck, Users } from "lucide-react";
+
 // 議会報告。公開済みの事実（本会議で話した題目・項目）だけを載せる。
 // 市の答弁の中身は、市の会議録・議会だよりで照らし合わせてから answer に足す。
 //
@@ -42,28 +44,11 @@ const pillarName: Record<Pillar, string> = {
   3: "柱3 アップデートし続ける市政",
 };
 
+const iconProps = { size: 32, strokeWidth: 1.75, "aria-hidden": true } as const;
 const pillarIcon: Record<Pillar, React.ReactElement> = {
-  1: (
-    <svg className="council-icn" viewBox="0 0 48 48" aria-hidden>
-      <circle cx="17" cy="16" r="5" />
-      <circle cx="31" cy="16" r="5" />
-      <path d="M8 38c0-5 4-9 9-9s9 4 9 9" />
-      <path d="M22 38c0-5 4-9 9-9s9 4 9 9" />
-    </svg>
-  ),
-  2: (
-    <svg className="council-icn" viewBox="0 0 48 48" aria-hidden>
-      <path d="M8 24l16-14 16 14" />
-      <path d="M12 22v18h9v-11h6v11h9v-18" />
-    </svg>
-  ),
-  3: (
-    <svg className="council-icn" viewBox="0 0 48 48" aria-hidden>
-      <rect x="8" y="10" width="32" height="22" rx="2" />
-      <path d="M18 38h12M24 32v6" />
-      <path d="M16 21l4 4 8-8" />
-    </svg>
-  ),
+  1: <Users {...iconProps} />,
+  2: <House {...iconProps} />,
+  3: <MonitorCheck {...iconProps} />,
 };
 
 const PENDING = "市の答弁の内容は、市議会の会議録が公開されたあとに載せます。";
@@ -91,7 +76,7 @@ function Feature({ r }: { r: Report }) {
       <div className="council-feature-foot">
         <p className="council-answer">{r.answer ?? PENDING}</p>
         <a className="btn-outline-green" href="/koe">
-          議会で取り上げてほしい声を送る <span className="arrow-circle">→</span>
+          議会で取り上げてほしい声を送る <span className="arrow-circle"><ArrowRight size={12} strokeWidth={2.25} aria-hidden /></span>
         </a>
       </div>
     </article>

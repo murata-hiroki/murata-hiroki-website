@@ -38,7 +38,6 @@ export default function Chronicle() {
     <section className="chronicle" id="chronicle">
       <div className="chronicle-inner">
         <div className="chronicle-head">
-          <span className="icon" aria-hidden>📋</span>
           <h2>年譜</h2>
           <span className="en">CHRONICLE</span>
         </div>

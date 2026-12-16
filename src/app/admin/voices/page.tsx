@@ -1,5 +1,7 @@
 'use client';
 
+import { MapPin } from "lucide-react";
+
 import { useCallback, useEffect, useState } from 'react';
 import { composeReply } from '@/lib/composeReply';
 
@@ -194,7 +196,7 @@ function VoiceCard({
       </div>
 
       <div className="voices-meta">
-        {voice.area && <span className="voices-area">📍 {voice.area}</span>}
+        {voice.area && <span className="voices-area"><MapPin size={12} strokeWidth={2} aria-hidden /> {voice.area}</span>}
         {(voice.categories ?? []).map((c) => (
           <span key={c} className="voices-cat">
             {c}

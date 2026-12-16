@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+
 export default function Support() {
   return (
     <section className="support" id="support">
@@ -41,7 +43,7 @@ export default function Support() {
               お名前とご連絡先のご登録だけで、賛同会員としてご参加いただけます。会費はかかりません。ご登録いただいた方には、議会報告や活動のお知らせをお届けします。
             </p>
             <a href="/koenkai" className="btn-green-cta">
-              賛同会員になる <span className="arrow-circle">→</span>
+              賛同会員になる <span className="arrow-circle"><ArrowRight size={12} strokeWidth={2.25} aria-hidden /></span>
             </a>
           </div>
           <div className="support-koenkai-qr">

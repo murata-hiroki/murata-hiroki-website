@@ -1,5 +1,7 @@
 'use client';
 
+import { CircleCheck } from "lucide-react";
+
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 
@@ -125,17 +127,7 @@ export default function KoenkaiPage() {
     return (
       <main className="koe-thanks">
         <div className="koe-thanks-mark" aria-hidden="true">
-          <svg viewBox="0 0 52 52" width="52" height="52">
-            <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" strokeWidth="2.5" />
-            <path
-              d="M16 27l7 7 14-15"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <CircleCheck size={52} strokeWidth={1.75} aria-hidden />
         </div>
         <h1 className="koe-thanks-title" aria-live="polite">
           ご登録、ありがとうございます。

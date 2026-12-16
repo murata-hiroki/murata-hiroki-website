@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+
 export default function About() {
   return (
     <section className="about" id="about">
@@ -15,7 +17,7 @@ export default function About() {
           <p>育ててもらったこのまちに、恩返しがしたい。地域全体で子どもを育てる松原を、皆さんと一緒につくっていきます。</p>
           <div className="cta-row">
             <a href="#chronicle" className="btn-outline-green">
-              詳しく見る <span className="arrow-circle">→</span>
+              詳しく見る <span className="arrow-circle"><ArrowRight size={12} strokeWidth={2.25} aria-hidden /></span>
             </a>
           </div>
         </div>

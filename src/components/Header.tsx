@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+
 import { useState } from "react";
 import Link from "next/link";
 
@@ -33,7 +35,7 @@ export default function Header() {
           ))}
         </ul>
         <Link href="/koe" className="btn-pill">
-          声を届ける <span className="arrow-circle">→</span>
+          声を届ける <span className="arrow-circle"><ArrowRight size={12} strokeWidth={2.25} aria-hidden /></span>
         </Link>
         <button
           className="hamburger"

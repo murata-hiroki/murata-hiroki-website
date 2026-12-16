@@ -1,3 +1,5 @@
+import { House, MonitorCheck, Users } from "lucide-react";
+
 type Pillar = {
   num: string;
   title: string;
@@ -21,14 +23,7 @@ const pillars: Pillar[] = [
       "第2子の保育料の無料化を目指す（2026年4月の半額化を前進と受け止め、その先へ）",
       "0歳児おむつ定期便の実現を目指す（定期的に会う機会が少ない生後5〜11か月の、見守り・相談の入口に）",
     ],
-    icon: (
-      <svg className="icn" width="32" height="32" viewBox="0 0 48 48">
-        <circle cx="17" cy="16" r="5" />
-        <circle cx="31" cy="16" r="5" />
-        <path d="M8 38c0-5 4-9 9-9s9 4 9 9" />
-        <path d="M22 38c0-5 4-9 9-9s9 4 9 9" />
-      </svg>
-    ),
+    icon: <Users size={32} strokeWidth={1.75} aria-hidden />,
   },
   {
     num: "02",
@@ -42,12 +37,7 @@ const pillars: Pillar[] = [
       "町会と子どもがつながる居場所づくりを広げる（市が始めた「ユースタウンまつばら」を、モデル町会からほかの地域へ）",
       "AI時代に対応した教育で、南河内で1番の学力を目指す",
     ],
-    icon: (
-      <svg className="icn" width="32" height="32" viewBox="0 0 48 48">
-        <path d="M8 24l16-14 16 14" />
-        <path d="M12 22v18h9v-11h6v11h9v-18" />
-      </svg>
-    ),
+    icon: <House size={32} strokeWidth={1.75} aria-hidden />,
   },
   {
     num: "03",
@@ -61,12 +51,7 @@ const pillars: Pillar[] = [
       "AI・デジタルの活用で、市役所業務の効率化を後押しする（市が進めるAI-OCR・RPA・生成AIの成果と安全対策を確かめる）",
       "職員の負担を軽くし、市民に向き合える行政に",
     ],
-    icon: (
-      <svg className="icn" width="32" height="32" viewBox="0 0 48 48">
-        <path d="M8 12h32v22H24l-6 6v-6H8z" />
-        <path d="M15 21h18M15 27h12" />
-      </svg>
-    ),
+    icon: <MonitorCheck size={32} strokeWidth={1.75} aria-hidden />,
   },
 ];
 
